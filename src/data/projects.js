@@ -15,7 +15,7 @@ export const projects = [
     name: 'M1neral',
     tagline: 'Oil & gas mineral-rights platform for royalty audits, mapping and deals',
     industry: 'Oil & gas · Mineral rights',
-    period: '2022 – 2026',
+    period: '2022 – present',
     role: 'Lead author · map, data grid and import engine',
     team: 'Client team + MergeStack engineers',
     link: { label: 'Visit M1neral', href: 'https://app.m1neral.com/' },
@@ -39,7 +39,7 @@ export const projects = [
       'Every check line is matched to the interest on record, so an underpayment shows up in dollars. Draw a shape on the map to pull the parcels, wells and owners inside it, get permit alerts on your acreage, and work deals and contacts from the office or on mobile.',
     ],
     contributions: [
-      'Lead author of the map: Mapbox GL JS and deck.gl rendering of wells, parcels and tracts, with custom draw modes (circle, rectangle, rotate and scale) for selecting and editing geometry.',
+      'Lead author of the map since 2022: Mapbox GL JS with deck.gl layers for wells, parcels and tracts, including the data layers and layer filters. I also maintain its drawing tools (circle, rectangle, rotate and scale).',
       'Largest contributor to the virtualised data grid used across the product, built for large geological record sets.',
       'Built and maintained the Azure Durable Functions engine that runs bulk shapefile and CSV imports: validation, row processing, storage and email notification.',
       'Co-authored the ElasticSearch query layer, including automatic exclusion of deleted records from every search.',
@@ -66,14 +66,14 @@ export const projects = [
     slug: 'pedant',
     name: 'Pedant',
     tagline:
-      'Operations and commission platform for a US freight brokerage that ran on 1,000+ Excel sheets',
+      'Operations and commission platform for a US freight brokerage that runs on 1,000+ Excel sheets',
     industry: 'Freight logistics · Sales compensation',
     period: 'Aug 2026 – present',
     role: 'Founding engineer and lead',
     team: 'MergeStack engineering team',
     metrics: [
       { value: '250k', label: 'rows per import, checked before saving' },
-      { value: '1,000+', label: 'Excel sheets replaced' },
+      { value: '1,000+', label: 'Excel sheets being replaced' },
       { value: '5', label: 'CloudFormation stacks, keyless deploys' },
     ],
     cover: img('pedant', 'cover.webp', 'Pedant jobs screen with import and audit runs'),
@@ -110,7 +110,7 @@ export const projects = [
       ),
     ],
     summary: [
-      'Pedant moves a US freight brokerage’s day-to-day work off 1,000+ sheets of Excel workbooks and into one multi-tenant platform for its loads, carriers, customers, sales teams, training cohorts and commission rules.',
+      'Pedant is being built to move a US freight brokerage’s day-to-day work off 1,000+ sheets of Excel workbooks and into one multi-tenant platform for its loads, carriers, customers, sales teams, training cohorts and commission rules.',
       'Drop in a 250,000-row CSV and every row is checked before anything is saved. Failing rows appear in one grid next to the rule they broke, you fix them in place and commit, and the whole import can still be undone later. Admins add their own fields and validation without code. Commission rules are written in an Excel-like formula language that is type-checked and tested before payroll uses it, and teammates on a shared load never see the company’s margin.',
     ],
     contributions: [

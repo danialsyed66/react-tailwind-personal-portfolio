@@ -35,21 +35,22 @@ export const Contact = () => {
     type: null, // 'success' or 'error'
     message: '',
   });
+  // If the form can't send, offer the same message as a pre-filled email.
+  const [fallbackHref, setFallbackHref] = useState('');
 
   const handleSubmit = async e => {
     e.preventDefault();
 
     setIsLoading(true);
     setSubmitStatus({ type: null, message: '' });
+    setFallbackHref('');
     try {
       const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
       const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
       const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
       if (!serviceId || !templateId || !publicKey) {
-        throw new Error(
-          'EmailJS configuration is missing. Please check your environment variables.',
-        );
+        throw new Error('EmailJS configuration is missing.');
       }
 
       await emailjs.send(
@@ -65,15 +66,20 @@ export const Contact = () => {
 
       setSubmitStatus({
         type: 'success',
-        message: "Message sent successfully! I'll get back to you soon.",
+        message: 'Thanks, your message is sent. I’ll reply by email.',
       });
       setFormData({ name: '', email: '', message: '' });
     } catch (err) {
       console.error('EmailJS error:', err);
+      // Keep what the visitor typed and hand it to their own email app instead.
+      const subject = `Message from ${formData.name} via your portfolio`;
+      const body = `${formData.message}\n\n${formData.name}\n${formData.email}`;
+      setFallbackHref(
+        `mailto:danialsyed66@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      );
       setSubmitStatus({
         type: 'error',
-        message:
-          err?.text || err?.message || 'Failed to send message. Please try again later.',
+        message: 'This form couldn’t send your message.',
       });
     } finally {
       setIsLoading(false);
@@ -122,11 +128,7 @@ export const Contact = () => {
               </div>
 
               <div>
-                <label
-                  htmlFor="email"
-                  type="email"
-                  className="block text-sm font-medium mb-2"
-                >
+                <label htmlFor="email" className="block text-sm font-medium mb-2">
                   Email
                 </label>
                 <input
@@ -179,7 +181,18 @@ export const Contact = () => {
                   ) : (
                     <AlertCircle className="w-5 h-5 shrink-0" />
                   )}
-                  <p className="text-sm">{submitStatus.message}</p>
+                  <p className="text-sm">
+                    {submitStatus.message}
+                    {submitStatus.type === 'error' && fallbackHref && (
+                      <>
+                        {' '}
+                        <a href={fallbackHref} className="underline font-medium">
+                          Send it by email instead
+                        </a>
+                        . Your message is already filled in.
+                      </>
+                    )}
+                  </p>
                 </div>
               )}
             </form>

@@ -52,8 +52,8 @@ export const About = () => {
               <p>
                 I&apos;m a senior full-stack engineer at MergeStack in Lahore. Since 2022
                 I&apos;ve built products for clients in oil &amp; gas, insurance, freight
-                logistics, retail and e-commerce, and I&apos;ve been the top individual
-                contributor on 19 of the 21 client repositories I&apos;ve worked in.
+                logistics, retail and e-commerce, and I&apos;ve been the top
+                contributor on most of the client repositories I&apos;ve worked in.
               </p>
               <p>
                 I joined as an associate engineer. Today I lead builds and mentor the engineers
