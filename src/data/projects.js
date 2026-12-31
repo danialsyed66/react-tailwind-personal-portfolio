@@ -36,7 +36,7 @@ export const projects = [
     ],
     summary: [
       'M1neral gives oil & gas mineral and royalty owners one place to run their portfolio. Owners load acreage, wells, interests and check statements and get a live map, reconciled revenue and a deal pipeline.',
-      'Every check line is matched to the interest on record, so an underpayment shows up in dollars. Draw a shape on the map to pull the parcels, wells and owners inside it, get permit alerts on your acreage, and work deals and contacts from the office or on mobile.',
+      'Every check line is matched to the interest on record, and underpaid royalties are flagged. Draw a shape on the map to pull the parcels, wells and owners inside it, get permit alerts on your acreage, and work deals and contacts from the office or on mobile.',
     ],
     contributions: [
       'Lead author of the map since 2022: Mapbox GL JS with deck.gl layers for wells, parcels and tracts, including the data layers and layer filters. I also maintain its drawing tools (circle, rectangle, rotate and scale).',
